@@ -1,0 +1,53 @@
+# Smolfile
+
+###############################################################
+###############################################################
+
+# Startup time: 
+#   0.58s user 0.26s system 6% cpu 13.057 total
+#   0.61s user 0.24s system 6% cpu 13.033 total
+#image = "alpine"
+
+# Startup time:
+#   0.02s user 0.03s system 0% cpu 28.977 total
+#   0.02s user 0.03s system 0% cpu 35.766 total
+#image = "python:3.12-slim"
+
+# Startup time:
+#   0.02s user 0.03s system 0% cpu 26.835 total
+#   0.02s user 0.03s system 0% cpu 25.798 total
+image = "debian:bookworm"
+
+###############################################################
+###############################################################
+
+#entrypoint = ["python3"]
+#cmd = ["-m", "http.server", "8080", "--directory", "/var/www"]
+
+cpus = 2
+memory = 4096
+net = true
+
+#[network]
+# https://github.com/openai/codex/issues/2454
+#allow_hosts = ["api.openai.com", "auth.openai.com"]
+
+# [dev]
+# init = ["pip install -r requirements.txt"]
+
+volumes = ["./:/app", "/Users/amberj/.codex/:/root/.codex/"]
+#volumes = ["./:/app"]
+
+# TBD: Install: go, 
+init = ["apt update", "apt install -y git ripgrep nano tmux nano wget curl bubblewrap jq openssh-client", "curl -fsSL https://deb.nodesource.com/setup_24.x | bash -", "apt install -y nodejs", "npm i -g @openai/codex", "mkdir -p ~/.agents/skills", "ln -sfn ~/.codex/superpowers/skills ~/.agents/skills/superpowers"]
+
+#, "mkdir /root/.codex/", "cp /app/auth.json /root/.codex/auth.json"
+
+#init = ["sh -lc 'export DEBIAN_FRONTEND=noninteractive; apt-get install -y --no-install-recommends ffmpeg'"]
+
+
+
+#ports = ["8080:8080"]
+
+# [auth]
+# ssh_agent = true
